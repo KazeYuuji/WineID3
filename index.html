@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediksi Kualitas Wine (ID3)</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 600px;
+        }
+        h1, h2 {
+            color: #333;
+            text-align: center;
+        }
+        .metrics {
+            background-color: #e9f7ef;
+            border: 1px solid #c3e6cb;
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        .metrics p {
+            margin: 5px 0;
+            font-size: 1.1em;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e2f0ff;
+            border: 1px solid #b3d7ff;
+            border-radius: 5px;
+            text-align: center;
+        }
+        .result h2 {
+            margin-top: 0;
+        }
+        .result p {
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Prediksi Kualitas Wine dengan Model ID3</h1>
+
+        <div class="metrics">
+            <h2>Performa Model</h2>
+            <p>Akurasi: <strong>{{ "%.2f"|format(accuracy * 100) }}%</strong></p>
+            <p>F1-Score (Weighted): <strong>{{ "%.4f"|format(f1_score) }}</strong></p>
+        </div>
+
+        <form action="/predict" method="post">
+            {% for feature in features %}
+                <div class="form-group">
+                    <label for="{{ feature|replace(' ', '_') }}">{{ feature|replace('_', ' ')|title }}:</label>
+                    <input type="number" step="any" id="{{ feature|replace(' ', '_') }}" name="{{ feature }}" required>
+                </div>
+            {% endfor %}
+            <button type="submit">Prediksi Kualitas</button>
+        </form>
+
+        {% if prediction is not none %}
+            <div class="result">
+                <h2>Hasil Prediksi</h2>
+                <p>Kualitas wine yang diprediksi adalah: <strong>{{ prediction }}</strong></p>
+            </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>
